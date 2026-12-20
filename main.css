@@ -230,6 +230,22 @@ dialog.wide video{width:min(92vw,126vh,1240px);aspect-ratio:16/10}
 .save-reel svg{width:1.2em;height:1.2em}
 .other-films{border-top:1px solid #ffffff36;padding-top:clamp(34px,4vw,70px);margin-top:clamp(38px,5vw,86px)}
 .other-films+.reels{margin-top:clamp(25px,2vw,40px)}
+.winter-story{margin-top:clamp(38px,5vw,86px);padding-top:clamp(34px,4vw,70px);border-top:1px solid #ffffff36;display:grid;grid-template-columns:55% minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,90px)}
+.winter-story .picture img{aspect-ratio:16/9}
+.winter-story .picture b{bottom:8%}
+.winter-story h3{margin:.5em 0 .45em;font-size:clamp(34px,3.8vw,66px);line-height:1.04}
+.winter-story h3+p{max-width:31em;color:#d0dcd5;line-height:1.5;text-wrap:pretty}
+.winter-story .cta{margin-top:clamp(9px,1vw,22px);gap:0 2em}
+.winter-story .link svg{color:var(--lime)}
+dialog.wide video[src$="winter-star.mp4"]{aspect-ratio:16/9}
+@media (hover:hover){.winter-story .link:hover{color:var(--lime)}}
+@media (max-width:870px){
+ .winter-story{grid-template-columns:1fr;gap:25px;margin-top:30px}
+ .winter-story h3{font-size:clamp(34px,7vw,55px)}
+ .winter-story h3+p{max-width:44em}
+ .winter-story .cta{gap:0 1.65em}
+}
+@media(max-width:365px){.winter-story .cta{gap:0 1.1em;font-size:13px}}
 @media(hover:hover){
  .reel-story .primary:hover{color:var(--ink);background:#ddffa0}
  .reel-story .link:hover,.save-reel:hover{color:var(--lime)}
