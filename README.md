@@ -37,6 +37,6 @@
 | [Каталог номеров](https://barboss22.github.io/vlad-portfolio/demos/catalog.html) | Выбрать регион и бюджет, ввести последовательность, добавить вымышленный номер в избранное. |
 | [Проверка счёта](https://barboss22.github.io/vlad-portfolio/demos/statement.html) | Найти пять расхождений, изменить единицы измерения и сверить исправленный CSV с [образцом отчёта](media/statement.pdf). |
 | [Равновесие в кадре](https://barboss22.github.io/vlad-portfolio/demos/layout.html) | Передвинуть маяк, изменить горизонт, убрать солнце и сохранить иллюстрацию. [Страница урока](media/layout.pdf). |
-| [Завтрак в «Слое»](https://barboss22.github.io/vlad-portfolio/breakfast/) | Перелистнуть четыре слайда, изменить скидку и проверить, сколько наборов нужно продать. [Редактируемый PowerPoint](breakfast/sloy.pptx?raw=1). |
+| [Завтрак в «Слое»](https://barboss22.github.io/vlad-portfolio/breakfast/) | [Выбрать скидку](https://barboss22.github.io/vlad-portfolio/breakfast/#scenario) и скачать PowerPoint со своим расчётом. [Исходный пример со скидкой 40 ₽](breakfast/sloy.pptx?raw=1). |
 
 Все примеры учебные. Данные и тарифы вымышлены. Формы работают локально в браузере без отправки заявок. При подготовке макетов, сценариев и кода использовался ИИ. [Лицензии сторонних компонентов и шрифтов](media/NOTICE.txt).
