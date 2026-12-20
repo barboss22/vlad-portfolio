@@ -3,6 +3,18 @@ const one=sel=>document.querySelector(sel);
 const all=sel=>[...document.querySelectorAll(sel)];
 const model=one('#preview3d');
 const woods=all('[data-wood]'),sliders=all('#quick input[type=range]');
+const fastPanel=one('#quick'), deskTab=one('[data-desk-tab]');
+const compact=matchMedia('(max-width:740px)');
+const deskLayout=()=>{
+  deskTab.hash=compact.matches?'model':'desk';
+  if(compact.matches)fastPanel.open=true
+};
+if(deskTab&&fastPanel){
+  deskLayout();
+  if(compact.addEventListener)compact.addEventListener('change',deskLayout);
+  else compact.addListener(deskLayout);
+  deskTab.addEventListener('click',()=>{if(compact.matches)fastPanel.open=true});
+}
 const bindDesk=()=>{
  try{
   const doc=model.contentDocument;
@@ -74,7 +86,7 @@ for(const a of all('a.movie'))a.addEventListener('click',e=>{
  player.classList.toggle('wide',a.dataset.size==='wide');
  one('#filmTitle').textContent=a.dataset.name;
  one('.err a').setAttribute('href',a.getAttribute('href'));
- fps=/\/(one|winter-star)\.mp4$/.test(a.href)?30:24;
+ fps=/\/(one|winter-star)\.mp4$/.test(a.pathname)?30:24;
  film.src=a.href;film.loop=false;one('#speed').value='1';
  one('#loopFilm').setAttribute('aria-pressed','false');
  for(const f of all('iframe')){try{f.contentDocument.querySelectorAll('video').forEach(v=>v.pause());const b=f.contentDocument.querySelector('#play');if(b?.textContent==='Пауза')b.click()}catch{}}
