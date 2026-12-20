@@ -8,8 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23132f27' rx='10'/%3E%3Cpath d='M6 9h9l7 16 7-16h7L25 34h-8Z' fill='%23c9ee89'/%3E%3C/svg%3E">
 <title>Влад — сайты, 3D и монтаж</title>
-<link rel="stylesheet" href="main.css?v=6">
-<script defer src="viewer.js?v=6"></script>
+<link rel="stylesheet" href="main.css?v=6dd94526">
+<script defer src="viewer.js?v=d509f909"></script>
 </head>
 <body>
 <a class="skip" href="#portfolio">К работам</a>
@@ -22,7 +22,7 @@
 </svg>
 <header id="start" class="wrap"><a class="word" href="#start" aria-label="Влад, начало"><svg><use href="#mark"/></svg>влад</a>
 <nav aria-label="Работы">
-<a href="#desk">3D</a><a href="#film">Видео</a>
+<a href="#desk" data-desk-tab>Стол 3D</a><a href="#film">Видео</a>
 <a href="winter/" class="fox-tab" aria-label="Лисёнок, интерактивная анимация"><svg viewBox="0 0 34 31" aria-hidden="true"><path fill="#dc6226" stroke="none" d="M2 1 12 7Q17 5 22 7L32 1 30 17 33 19 18 29H16L1 19 4 17Z"/><path fill="#fcf1d8" stroke="none" d="M2 18Q11 15 17 25Q23 15 32 18L17 29Z"/><path stroke="#203c30" d="M9 14l3 2m13-2-3 2M15 26h4l-2 2Z" stroke-linecap="round"/></svg>Лисёнок</a>
 <a href="#web">Сайты</a><a href="#test">Тесты</a><a href="#more">Ещё работы</a><a href="#breakfast">Слайды</a>
 </nav>
@@ -31,12 +31,12 @@
 <section class="hero wrap" id="desk" aria-labelledby="mainTitle">
 <div class="intro"><p class="label"><i></i>Влад &nbsp; / &nbsp; Портфолио</p>
 <h1 id="mainTitle">Сайты, 3D<br>и монтаж<span>.</span></h1>
-<p class="lede">Поверните стол и потяните зелёную метку высоты. Выберите дерево и посмотрите, как меняется цена.</p>
-<div class="cta"><a class="primary" data-config href="desk/index.html">Настроить стол <svg><use href="#go"/></svg></a>
-<a class="link movie" data-size="wide" data-name="Стол «Контур» в браузере" href="media/configure.mp4"><svg><use href="#play"/></svg>Смотреть 18 с</a></div>
+<p class="lede">Вращайте стол, выбирайте дерево и меняйте размеры. Зелёная метка на модели регулирует высоту от 65 до 85 см.</p>
+<div class="cta"><a class="primary" data-config href="desk/index.html?w=150&amp;d=80&amp;h=75&amp;wood=walnut&amp;cable=1&amp;rev=daf3e69e">Настроить стол <svg><use href="#go"/></svg></a>
+<a class="link movie" data-size="wide" data-name="Стол «Контур» в браузере" href="media/configure.mp4?v=a73283b1"><svg><use href="#play"/></svg>Смотреть 18 с</a></div>
 </div>
-<figure class="model"><div class="render">
-<iframe id="preview3d" title="Стол «Контур». Вращение, размеры, ракурсы и разборка" src="desk/index.html#showroom"></iframe>
+<figure id="model" class="model" aria-label="Стол «Контур» с настройкой размеров"><div class="render">
+<iframe id="preview3d" title="Стол «Контур». Вращение, размеры, ракурсы и разборка" src="desk/index.html?w=150&amp;d=80&amp;h=75&amp;wood=walnut&amp;cable=1&amp;rev=daf3e69e#showroom"></iframe>
 </div>
 <figcaption>
 <div class="desk-title"><b>Контур</b><span id="spec">Орех · 150 × 80 × 75 см</span></div>
@@ -45,15 +45,15 @@
 <button data-wood="oak" aria-label="Дуб" title="Дуб" aria-pressed="false"></button>
 <button data-wood="ash" aria-label="Ясень" title="Ясень" aria-pressed="false"></button></div>
 <output id="quickPrice">23 900 ₽</output></figcaption>
-<details id="quick"><summary>Размеры и кабель-канал</summary>
+<details id="quick"><summary>Размеры стола</summary>
 <div class="dimensions">
 <label>Длина <output>150 см</output><input data-size="width" type="range" min="100" max="200" step="5" value="150"></label>
 <label>Ширина <output>80 см</output><input data-size="depth" type="range" min="60" max="90" step="5" value="80"></label>
 <label>Высота <output>75 см</output><input data-size="height" type="range" min="65" max="85" step="1" value="75"></label>
-</div><div class="quickFoot"><label><input id="tray" type="checkbox" checked> Кабель-канал</label><a data-config href="desk/index.html">Вся модель ↗</a></div></details>
+</div><div class="quickFoot"><label><input id="tray" type="checkbox" checked> Кабель-канал</label><a data-config href="desk/index.html?w=150&amp;d=80&amp;h=75&amp;wood=walnut&amp;cable=1&amp;rev=daf3e69e">Вся модель ↗</a></div></details>
 </figure>
 </section>
-<div class="deskbar wrap"><span>Орех, 150 × 80 см &nbsp;·&nbsp; <strong>22 400 ₽</strong> без лотка, <strong>23 900 ₽</strong> с ним. Высота входит в цену рамы.</span><div><a id="quickPdf" href="media/desk.pdf">Расчёт в PDF <svg><use href="#down"/></svg></a><a href="cases/desk.zip" download>Архив 197 КБ <svg><use href="#down"/></svg></a></div></div>
+<div class="deskbar wrap"><span>Орех, 150 × 80 × 75 см &nbsp;·&nbsp; <strong>22 400 ₽</strong> без лотка, <strong>23 900 ₽</strong> с ним. Высота входит в цену рамы.</span><div><a id="quickPdf" href="media/desk.pdf?v=8dbf09ef">Расчёт в PDF <svg><use href="#down"/></svg></a><a href="cases/desk.zip?v=d8f384c0" download>Архив 197 КБ <svg><use href="#down"/></svg></a></div></div>
 <section class="videos" id="film"><div class="wrap">
 <article class="spotlight" id="workshop">
 <a class="movie picture reel-poster" href="media/workshop.mp4" data-name="В четыре руки" aria-label="Смотреть ролик «В четыре руки», 19 секунд"><img src="media/workshop.jpg" alt="Две участницы занятия улыбаются друг другу за гончарными кругами" width="540" height="960" loading="lazy"><b><svg><use href="#play"/></svg>00:19</b></a>
