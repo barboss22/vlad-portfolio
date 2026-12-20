@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лисёнок • Мастерская эмоций</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4e9;color:#162946;font-family:"Segoe UI",Arial,sans-serif}
+main{width:min(980px,94%);margin:0 auto 30px}
+header,.row,.foot,fieldset{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin:32px 0 15px}h1{font-size:clamp(28px,5vw,47px);letter-spacing:-.05em;line-height:1.04;margin:0}p{margin:8px 0 0;line-height:1.45}
+aside{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 0 20px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:#fff;border-radius:12px;font-weight:650;padding:12px 17px}
+button:hover{box-shadow:0 3px 15px #172a4a19}button:focus-visible,input:focus-visible{outline:3px solid #2367bc;outline-offset:3px}
+.card{position:relative;padding:15px 3px 10px;border:2px solid transparent;background:#fffefa;transition:background .2s}
+.card svg{display:block;height:auto;width:min(78%,182px);margin:auto;filter:drop-shadow(0 6px 1px #2b204021)}
+.card[aria-pressed=true]{border-color:#163667;background:#ffe699}
+.card:hover svg{transform:translateY(-3px)}
+button[data-theme][aria-pressed=true],button.ink{background:#162946;color:white}
+button[data-theme]:before{display:inline-block;content:"";height:12px;width:12px;border-radius:99px;background:var(--sw);margin-right:8px;outline:1px solid #ffffff99}
+#poster{border-radius:20px;overflow:hidden;background:#1a3067}
+#poster svg{width:100%;height:auto;display:block}
+#poster.swing .actor{animation:nod .41s ease-out;transform-origin:78% 52%}
+@keyframes nod{0%{transform:scale(.88) rotate(-5deg)}55%{transform:scale(1.05) rotate(2deg)}}
+fieldset{border:0;margin:0;padding:0;gap:6px;justify-content:flex-start}.foot{margin-top:16px}.row{margin-bottom:12px}label{flex:1;min-width:220px;font-size:14px;font-weight:600}
+input{display:block;width:100%;min-height:44px;background:white;border:1px solid #c0c6c8;border-radius:10px;padding:8px 12px;margin-top:3px}
+small{font-size:13px;line-height:1.48}footer{margin-top:24px;padding-top:12px;border-top:1px solid #adc1c3;font-size:14px}
+#status{min-height:23px}
+@media(max-width:640px){header{margin-top:23px}.row,aside,.foot,header{gap:7px}.card{font-size:12px}.card svg{width:min(100%,150px)}#poster{border-radius:10px}button{font-size:13px;padding:12px 11px}p{font-size:14px}fieldset{width:100%}.foot button{flex:1;min-width:130px}label{flex-basis:100%}#themes button{flex:1}.row{margin-bottom:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div><h1>Мастерская эмоций</h1><p>Выберите лисёнка для баннера. Замените заголовок и попробуйте другой фон.</p></div><button id="reset">Сбросить</button></header>
+<aside aria-label="Эмоции лисёнка"></aside>
+<div class="row"><label for="heading">Заголовок<input id="heading" maxlength="26" autocomplete="off" value="Звезда для ёлки"></label>
+<fieldset id="themes" aria-label="Цвет баннера"><button data-theme="0" style="--sw:#5274ec">Полночь</button><button data-theme="1" style="--sw:#55b89b">Хвоя</button><button data-theme="2" style="--sw:#fc8b9b">Вишня</button></fieldset></div>
+<div id="poster" aria-live="polite"></div>
+<div class="foot"><button id="icon">Эмодзи PNG · 100 × 100</button><button id="banner" class="ink">Баннер PNG · 1600 × 720</button></div>
+<p role="status" id="status"></p>
+<footer>Влад · Авторская иллюстрация и дизайн для канала. Все изменения остаются в этой вкладке.</footer>
+</main>
+<script>
+'use strict';
+const $=q=>document.querySelector(q);
+const names=['Радость','Удивление','Любовь'],bg=[['#152259','#4652c5','#aebffd'],['#0b383c','#077f76','#a9e3cb'],['#58183e','#a23862','#fca6b7']];
+let emotion=0,theme=0;
+const xml=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function spark(x,y,r,fill='#ffdc55'){
+ return '<path transform="translate('+x+' '+y+') scale('+r/10+')" fill="'+fill+'" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10"/>';
+}
+function heart(x,y,k,rot){
+ return '<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+k+')"><path d="M0 11C-6 7 -14 1 -12 -6C-11 -12 -3 -12 0 -7C4 -13 12 -11 12 -5C13 0 7 6 0 11Z" fill="#ec3159" stroke="#311b32" stroke-width="1.25"/><path d="M-8 -5Q-7 -8 -4 -7" stroke="#fff1d2" stroke-width="2.4" stroke-linecap="round" fill="none"/></g>';
+}
+function face(m,id){
+ const ink='#301d31';
+ const mask='M10 45Q2 21 9 9Q13 3 35 22Q40 18 46 18L44 14Q52 14 56 19Q61 17 71 23Q87 6 93 9Q100 17 90 47Q99 59 97 66L93 65L96 71Q82 90 52 95Q25 92 6 75L9 73L3 70Q2 58 10 45Z';
+ const ears='<path d="M12 17Q12 10 30 28Q19 30 14 39Z M87 39Q84 31 76 29Q89 12 91 17Z" fill="#552139"/><path d="M14 21L24 29L15 34ZM89 22L82 29L87 34Z" fill="#ff9075"/>';
+ const eyes=[
+ '<path d="M20 54Q26 42 36 51M65 51Q74 42 80 54" fill="none" stroke="'+ink+'" stroke-width="5.3" stroke-linecap="round"/>',
+ [30,70].map(x=>'<ellipse cx="'+x+'" cy="49" rx="11.5" ry="13" fill="#fffdf4"/><ellipse cx="'+x+'" cy="49" rx="8.5" ry="11" fill="'+ink+'"/><circle cx="'+(x-2)+'" cy="44" r="3.3" fill="white"/><circle cx="'+(x+3)+'" cy="52" r="1.5" fill="#8ca0ee"/>').join('')+'<path d="M20 32Q26 27 31 31M69 31Q75 27 80 32" fill="none" stroke="'+ink+'" stroke-width="3.4" stroke-linecap="round"/>',
+ heart(29,48,1.08,-11)+heart(71,48,1.08,11)
+ ][m];
+ const mouth=[
+ '<path d="M34 65Q51 72 67 64C65 88 38 91 34 65" fill="'+ink+'"/><path d="M42 77Q51 70 60 77Q51 87 42 77" fill="#ff6678"/>',
+ '<ellipse cx="51" cy="76" rx="6.8" ry="7.5" fill="'+ink+'"/><path d="M47 80Q51 75 55 80Q51 85 47 80" fill="#ff7886"/>',
+ '<path d="M35 69Q44 82 51 71Q59 81 67 68" fill="none" stroke="'+ink+'" stroke-width="3.6" stroke-linecap="round"/>'
+ ][m];
+ const extra=[spark(89,15,12)+spark(75,9,5),'<path d="M49 10L47 4M39 12L35 7M59 10L62 5" stroke="#452437" stroke-width="3.5" stroke-linecap="round"/>',heart(45,10,.63,-17)+heart(62,11,.38,23)][m];
+ return '<defs><linearGradient id="t'+id+'" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffbf35"/><stop offset=".7" stop-color="#ff741f"/><stop offset="1" stop-color="#df470d"/></linearGradient></defs>'+
+ '<g transform="rotate('+[-6,0,6][m]+' 50 53)" stroke-linejoin="round"><path d="'+mask+'" stroke="#fffdf1" stroke-width="4" fill="#fffdf1"/><path d="'+mask+'" fill="url(#t'+id+')" stroke="'+ink+'" stroke-width="2.4"/>'+ears+
+ '<path d="M8 62Q19 57 33 63Q50 53 67 63Q80 57 93 61L90 64L94 69L90 69Q78 87 52 93Q29 90 10 75L13 72L7 69L12 67Z" fill="#fff1d1"/><path d="M11 70Q42 95 78 79Q65 89 51 92Q29 90 11 70" fill="#ffcf97"/>'+
+ '<g fill="#e0543b"><ellipse cx="19" cy="62" rx="7" ry="3.7"/><ellipse cx="82" cy="62" rx="7" ry="3.7"/></g>'+
+ eyes+'<path d="M45 58Q50 56 56 58Q57 61 51 65Q45 62 45 58Z" fill="'+ink+'"/>'+mouth+
+ '<path d="M36 28Q43 23 48 25" stroke="#ffda6d" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>'+extra;
+}
+function icon(m){return '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="'+names[m]+'">'+face(m,'m'+m)+'</svg>'}
+
+const defaultTitle='Звезда для ёлки';
+function splitTitle(v){
+ const txt=v.trim().replace(/\s+/g,' ')||defaultTitle;
+ const ctx=document.createElement('canvas').getContext('2d');
+ ctx.font='900 150px Arial';
+ const measure=s=>ctx.measureText(s).width;
+ const parts=txt.split(' '),scenarios=[[txt]];
+ for(let i=1;i<parts.length;i++)scenarios.push([parts.slice(0,i).join(' '),parts.slice(i).join(' ')]);
+ if(parts.length===1&&txt.length>11){
+ const chars=Array.from(txt),m=Math.ceil(chars.length/2);
+ scenarios.push([chars.slice(0,m).join(''),chars.slice(m).join('')]);
+ }
+ const width=ls=>Math.max(...ls.map(measure));
+ const ls=scenarios.sort((a,b)=>width(a)-width(b))[0];
+ return [ls,Math.min(163,Math.floor(150*805/Math.max(1,width(ls))))];
+}
+function poster(m,t,v){
+ const [a,b,c]=bg[t],[ls,size]=splitTitle(v);
+ const paper='#fff8e4',gold='#ffd766';
+ let trails='',flakes='';
+ for(let i=0;i<69;i++){
+ const x=(i*389+871)%1590,y=(i*i*31+97*i+61)%701;
+ if(x<901&&y>117&&y<596)continue;
+ flakes+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%4+1)+'" fill="'+paper+'" opacity="'+(i%3*.15+.29)+'"/>';
+ }
+ for(let i=0;i<4;i++)trails+='<path d="M'+(723+i*46)+' 725 Q1101 '+(562+i*30)+' 1501 '+(146+i*16)+'" fill="none" stroke="'+[c,paper,c,gold][i]+'" stroke-width="'+[5,3,7,5][i]+'" opacity=".65"/>';
+ const title=ls.map((z,i)=>'<text x="88" y="'+(336+size*(.32+(i-(ls.length-1)/2)*.97))+'" font-size="'+size+'" font-weight="900" letter-spacing="'+(-size*.043)+'" fill="'+(i?gold:paper)+'">'+xml(z)+'</text>').join('');
+ const star='<g transform="translate(1517 101) rotate(17)"><path d="M0 -70Q5 -70 23 -25L66 -20Q78 -18 66 -6L35 20L40 58Q42 74 28 66L-2 49L-45 63Q-53 64 -47 44L-37 16L-70 -16Q-77 -25 -60 -26L-25 -27Q-7 -74 0 -70Z" fill="'+gold+'" stroke="#fff1b1" stroke-width="6"/><path d="M-50 -13L-18 -16L0 -49" fill="none" stroke="#fff8d6" stroke-width="8" stroke-linecap="round"/></g>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" role="img" aria-label="Баннер. '+xml(ls.join(' '))+'. '+names[m]+'" font-family="Arial, sans-serif">'+
+ '<defs><linearGradient id="sky" x2="1" y2=".75"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient><radialGradient id="glow"><stop stop-color="'+c+'" stop-opacity=".85"/><stop offset="1" stop-color="'+b+'" stop-opacity="0"/></radialGradient></defs>'+
+ '<rect width="1600" height="720" fill="url(#sky)"/><circle cx="1280" cy="340" r="509" fill="url(#glow)"/>'+flakes+
+ '<circle cx="1250" cy="362" r="269" fill="none" stroke="'+paper+'" opacity=".38" stroke-width="2" stroke-dasharray="3 9"/>'+
+ '<path d="M0 659Q177 569 476 649T1038 651Q1307 601 1600 494V720H0Z" fill="'+c+'" opacity=".31"/>'+
+ '<path d="M0 687Q184 595 510 683Q836 769 1210 610Q1407 534 1600 600V720H0Z" fill="'+c+'"/>'+
+ '<path d="M0 686Q159 675 326 710T748 697Q973 631 1238 676Q1441 703 1600 621V720H0Z" fill="'+paper+'"/>'+
+ trails+spark(937,188,42)+spark(968,236,14,paper)+spark(1494,529,35)+spark(1540,464,16,paper)+spark(1102,82,19,paper)+spark(863,580,22)+spark(810,613,9,paper)+spark(545,78,16,paper)+star+
+ '<g transform="translate(93 119)"><circle r="26" cx="26" fill="'+gold+'"/>'+spark(26,0,20,a)+'<text x="75" y="11" fill="'+paper+'" font-size="31" font-weight="bold" letter-spacing="4">ЛИСЁНОК</text></g>'+title+
+ '<g class="actor"><g transform="translate(1004 112) scale(4.84)"><g transform="translate(50 86) rotate(-8)" stroke="#252242" stroke-width="2.1" stroke-linejoin="round"><path d="M16 4Q25 12 33 12L27 17L29 21Q19 22 8 11" fill="#40ccac"/><path d="M-23 -7C-31 -5 -31 9 -20 11Q0 17 20 12C33 10 30 2 24 -7Z" fill="#50e7c4"/><path d="M-22 8Q1 14 23 9" stroke="#08a58d" stroke-width="2.8" fill="none"/></g>'+face(m,'actor')+'</g></g>'+
+ '</svg>';
+}
+function draw(animate=false){
+ document.querySelectorAll('.card').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===emotion)));
+ document.querySelectorAll('[data-theme]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===theme)));
+ const panel=$('#poster');panel.className=animate?'swing':'';
+ panel.innerHTML=poster(emotion,theme,$('#heading').value);
+ $('#status').textContent='';
+}
+names.forEach((v,i)=>{
+ const b=document.createElement('button');b.className='card';b.innerHTML=icon(i)+v;b.setAttribute('aria-label',v);
+ b.addEventListener('click',()=>{emotion=i;draw(true)});$('aside').append(b);
+});
+$('#heading').addEventListener('input',()=>draw());
+$('#themes').addEventListener('click',e=>{if(e.target.dataset.theme!=null){theme=+e.target.dataset.theme;draw()}});
+$('#reset').addEventListener('click',()=>{theme=emotion=0;$('#heading').value=defaultTitle;draw()});
+function save(kind){
+ const isIcon=kind==='icon',m=emotion,t=theme;
+ const elem=isIcon?icon(m):poster(m,t,$('#heading').value);
+ const img=new Image(),msg=$('#status');
+ const oops=()=>{msg.textContent='Не удалось сохранить файл. Повторите попытку в Chrome или Edge.'};
+ img.onerror=oops;
+ img.onload=()=>{
+ try{
+ const c=document.createElement('canvas');c.width=isIcon?100:1600;c.height=isIcon?100:720;
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ const a=document.createElement('a');a.download='fox-'+kind+'-'+(m+1)+(isIcon?'':'-'+(t+1))+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+ msg.textContent='Файл подготовлен. Проверьте загрузки браузера.';
+ }catch(e){oops()}
+ };
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(elem);
+}
+['icon','banner'].forEach(kind=>$('#'+kind).addEventListener('click',()=>save(kind)));
+draw();
+</script></body></html>
