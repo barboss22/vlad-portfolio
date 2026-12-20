@@ -225,6 +225,9 @@ dialog::backdrop{background:#2226}
 #drawing{bottom:calc(58px + var(--in))}
 #flat{background:transparent;box-shadow:none;padding:0 3px;color:#424d43}
 @media(max-width:365px){#flat{font-size:11px}}
+
+/* При навигации с клавиатуры оставляем место для закреплённой суммы и кнопки PDF. */
+@media(max-width:1000px) and (min-height:501px), (min-width:1001px) and (max-height:970px){html:not(.exhibit){scroll-padding-bottom:calc(136px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
