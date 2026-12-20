@@ -3,13 +3,157 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Завтрак в «Слое» · Пример PowerPoint</title>
 <meta name="description" content="Четыре слайда для пекарни с редактируемой таблицей и фотографиями. Скачать PowerPoint без регистрации.">
-<style>*{box-sizing:border-box}html{background:#f5f0e7;color:#411e1a;font:17px/1.5 Arial,sans-serif}body{max-width:1220px;margin:auto;padding:32px clamp(16px,5vw,62px)}a{color:inherit;text-underline-offset:4px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a.dl{display:inline-block;background:#48241f;color:#fff4df;text-decoration:none;padding:12px 20px;border-radius:4px;font-weight:bold}a.dl:hover{background:#7d3929}h1{font:normal clamp(36px,6.1vw,76px)/1.07 Georgia,serif;margin:45px 0 15px;letter-spacing:-.03em}p{max-width:705px;margin:12px 0 28px}img{display:block;width:100%;height:auto;margin:22px 0;box-shadow:0 3px 14px #48241f15}main img:first-of-type{margin-top:32px}footer{margin:38px 0}footer p{font-size:15px;line-height:1.75}footer p a{white-space:nowrap}a:focus-visible{outline:3px solid #b9542f;outline-offset:5px}@media(max-width:600px){body{padding-top:18px}h1{margin-top:30px}a.dl{padding:10px 12px}header{font-size:15px}}</style>
+<meta name="theme-color" content="#f5f0e7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23132f27' rx='10'/%3E%3Cpath d='M6 9h9l7 16 7-16h7L25 34h-8Z' fill='%23c9ee89'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}html{background:#f5f0e7;color:#411e1a;font:17px/1.5 Arial,sans-serif}body{max-width:1220px;margin:auto;padding:32px clamp(16px,5vw,62px)}a{color:inherit;text-underline-offset:4px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a.dl{display:inline-block;background:#48241f;color:#fff4df;text-decoration:none;padding:12px 20px;border-radius:4px;font-weight:bold}a.dl:hover{background:#7d3929}h1{font:normal clamp(36px,6.1vw,76px)/1.07 Georgia,serif;margin:45px 0 15px;letter-spacing:-.03em}p{max-width:705px;margin:12px 0 28px}img{display:block;width:100%;height:auto;margin:0;box-shadow:0 3px 14px #48241f15}footer{margin:38px 0}footer p{font-size:15px;line-height:1.75}footer p a{white-space:nowrap}a:focus-visible{outline:3px solid #b9542f;outline-offset:5px}@media(max-width:600px){body{padding-top:18px}h1{margin-top:30px}a.dl{padding:10px 12px}header{font-size:15px}}
+:focus-visible{outline:3px solid #bc5527;outline-offset:3px}
+.slide{display:block;cursor:zoom-in;text-decoration:none;margin:30px 0}
+.note{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;min-height:44px;gap:14px}
+.note span:last-child{text-decoration:underline;text-underline-offset:4px}
+.slide:hover .note{color:#90351a}
+html:has(dialog[open]){overflow:hidden}
+dialog{position:fixed;inset:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;color:#fbf6ed;background:#201513;border:0}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#201513}
+.bar{display:flex;gap:clamp(6px,1vw,20px);padding:10px clamp(8px,2vw,24px);justify-content:center;align-items:center}
+.bar button{display:inline-grid;place-items:center;min-height:44px;min-width:44px;font:inherit;color:inherit;background:transparent;border:1px solid #ab9185;border-radius:4px;cursor:pointer}
+.bar button:hover{background:#4b332a}
+.bar button:focus-visible,.paper:focus-visible{outline-offset:-3px;outline-color:#efc481}
+.bar button:disabled{opacity:.42;cursor:default}
+.bar button[aria-pressed=true]{background:#e2b074;color:#301918}
+.bar button#exit{margin-left:auto;font-size:1.55rem}
+#count{min-width:4ch;white-space:nowrap;font-variant-numeric:tabular-nums}
+.paper{min-height:0;flex:1;display:flex;overflow:auto;overscroll-behavior:contain}
+.paper img{flex:none;margin:auto;width:min(100%,calc((100dvh - 64px) * 16 / 9));height:auto;cursor:zoom-in}
+.paper.large img{width:max(960px,min(170%,1920px));cursor:zoom-out}
+details{border-block:1px solid #b7a596;padding:.4rem 0 1rem;margin:2.5rem 0}
+details[hidden]{display:none}
+summary{font:normal clamp(1.35rem,3vw,2.1rem)/1.2 Georgia,serif;cursor:pointer;padding:12px 0}
+.scenario{display:grid;grid-template-columns:1fr 1fr;gap:12px 6%;align-items:center;padding:8px 0}
+input[type=range]{width:100%;display:block;accent-color:#773221;height:36px;margin:6px 0 0;cursor:ew-resize}
+.scenario output{font-variant-numeric:tabular-nums;font-weight:bold}
+.scenario label{display:block}
+.scenario div{min-width:0}
+details p{font-size:.92rem;margin:4px 0 12px}
+#units{display:block;font:normal clamp(1.9rem,4vw,2.7rem)/1.2 Georgia,serif}
+@media(max-width:600px){.scenario{grid-template-columns:1fr}.note{font-size:.82rem}.slide{margin:18px 0}.bar{font-size:.91rem}details{margin:1rem 0}header a:first-child{padding:10px 0}}
+@media print{dialog[open],header,footer,.note,details{display:none}.slide{break-inside:avoid}}
+</style>
 </head><body>
-<header><a href="../">← Портфолио</a><a class="dl" href="sloy.pptx" download>Скачать PowerPoint</a></header>
+<header><a href="../#breakfast">← Портфолио</a><a class="dl" href="sloy.pptx" download>Скачать PowerPoint</a></header>
 <main><h1>Завтрак в «Слое»</h1>
 <p>Пример расчёта для вымышленной пекарни. В файле PowerPoint можно изменить текст и цены в таблице, заменить фотографии и фон. Все цифры условные.</p>
+<a class="slide" href="1.jpg" aria-label="Увеличить слайд 1. Кофе с круассаном">
 <img width="1280" height="720" src="1.jpg" alt="Кофе и круассан. Стоит ли продавать их одним набором?" >
+<span class="note"><span>Слайд 1 из 4</span><span>Увеличить</span></span>
+</a>
+<a class="slide" href="2.jpg" aria-label="Увеличить слайд 2. Расчёт скидки">
 <img width="1280" height="720" src="2.jpg" alt="Цены и прямые затраты. Скидка на набор составит 40 рублей." loading="lazy">
+<span class="note"><span>Слайд 2 из 4</span><span>Увеличить</span></span>
+</a>
+<a class="slide" href="3.jpg" aria-label="Увеличить слайд 3. Сравнение продаж">
 <img width="1280" height="720" src="3.jpg" alt="Чтобы компенсировать скидку, нужно продать 40 наборов вместо 35." loading="lazy">
+<span class="note"><span>Слайд 3 из 4</span><span>Увеличить</span></span>
+</a>
+<details id="scenario" hidden>
+<summary>Что изменится при другой скидке?</summary>
+<p>По отдельности кофе и круассан стоят 460 ₽. Продукты и упаковка обходятся в 140 ₽. За 35 продаж без скидки у пекарни остаётся 11 200 ₽ до аренды, зарплат и других расходов.</p>
+<div class="scenario">
+  <div>
+    <label for="discount">Скидка за набор <output id="money" for="discount">40 ₽</output></label>
+    <input id="discount" type="range" min="0" max="120" step="5" value="40">
+    <span id="price">Цена набора 420 ₽. Остаётся 280 ₽.</span>
+  </div>
+  <div><output id="units" for="discount" aria-live="polite">40 наборов</output><span>нужно продать, чтобы сохранить 11 200 ₽.</span></div>
+</div>
+<p>Расчёт на странице не меняет слайды в файле PowerPoint. В презентации использована скидка 40 ₽.</p>
+</details>
+<a class="slide" href="4.jpg" aria-label="Увеличить слайд 4. План проверки">
 <img width="1280" height="720" src="4.jpg" alt="Как сравнить результаты двух недель и решить, стоит ли оставлять скидку." loading="lazy">
-</main><footer><a class="dl" href="sloy.pptx" download>Скачать PPTX · 1,4 МБ</a><p>Фотографии с Unsplash по <a href="https://unsplash.com/license">лицензии Unsplash</a> для слайдов <a href="https://unsplash.com/photos/brown-bread-on-white-ceramic-plate-HMIrv2BrZ6Q">1</a>, <a href="https://unsplash.com/photos/a-table-topped-with-plates-of-food-and-cups-of-coffee-hJJ6O0vL9Nw">3</a>, <a href="https://unsplash.com/photos/two-cups-of-coffee-and-a-croissant-on-a-table-DEXHV1ujoag">4</a>.</p></footer></body></html>
+<span class="note"><span>Слайд 4 из 4</span><span>Увеличить</span></span>
+</a>
+</main><footer><a class="dl" href="sloy.pptx" download>Скачать PPTX · 1,4 МБ</a><p>Фотографии с Unsplash по <a href="https://unsplash.com/license">лицензии Unsplash</a> для слайдов <a href="https://unsplash.com/photos/brown-bread-on-white-ceramic-plate-HMIrv2BrZ6Q">1</a>, <a href="https://unsplash.com/photos/a-table-topped-with-plates-of-food-and-cups-of-coffee-hJJ6O0vL9Nw">3</a>, <a href="https://unsplash.com/photos/two-cups-of-coffee-and-a-croissant-on-a-table-DEXHV1ujoag">4</a>.</p></footer>
+<dialog id="viewer" aria-label="Просмотр слайдов">
+  <div class="bar">
+    <button id="prev" type="button" aria-label="Предыдущий слайд">←</button>
+    <span id="count" aria-live="polite"></span>
+    <button id="next" type="button" aria-label="Следующий слайд">→</button>
+    <button id="zoom" type="button" aria-label="Увеличение" aria-pressed="false">Крупнее</button>
+    <button id="exit" type="button" aria-label="Закрыть" autofocus>×</button>
+  </div>
+  <div class="paper" tabindex="0" role="region" aria-label="Область слайда"><img alt="" width="1280" height="720"></div>
+</dialog>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const slider = get('discount');
+  function calculate() {
+    const discount = slider.valueAsNumber;
+    const margin = 320 - discount;
+    const qty = Math.ceil(11200 / margin);
+    const word = qty % 100 >= 11 && qty % 100 <= 14 ? 'наборов' :
+      qty % 10 === 1 ? 'набор' : [2,3,4].includes(qty % 10) ? 'набора' : 'наборов';
+    get('money').textContent = discount + ' ₽';
+    get('price').textContent = 'Цена набора ' + (460 - discount) + ' ₽. Остаётся ' + margin + ' ₽.';
+    get('units').textContent = qty + ' ' + word;
+  }
+  calculate();
+  slider.addEventListener('input', calculate);
+  get('scenario').hidden = false;
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const viewer = get('viewer');
+  if (typeof viewer.showModal !== 'function') return;
+  const paper = viewer.querySelector('.paper'), photo = paper.querySelector('img');
+  const prev = get('prev'), next = get('next'), zoom = get('zoom');
+  let current = 0, trigger;
+  function scale(large) {
+    paper.classList.toggle('large', large);
+    zoom.setAttribute('aria-pressed', String(large));
+    zoom.textContent = large ? 'Целиком' : 'Крупнее';
+    paper.scrollTo(0,0);
+  }
+  function show(i) {
+    if (i < 0 || i >= slides.length) return;
+    current = i;
+    const img = slides[i].querySelector('img');
+    photo.alt = img.alt;
+    photo.src = slides[i].href;
+    get('count').textContent = (i + 1) + ' / ' + slides.length;
+    const focused = document.activeElement;
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    if ((focused === prev && prev.disabled) || (focused === next && next.disabled)) {
+      (focused === prev ? next : prev).focus();
+    }
+    scale(false);
+  }
+  slides.forEach((link,i) => {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+      event.preventDefault();
+      trigger = link;
+      viewer.showModal();
+      show(i);
+    });
+  });
+  const toggle = () => scale(!paper.classList.contains('large'));
+  prev.onclick = () => show(current - 1);
+  next.onclick = () => show(current + 1);
+  zoom.onclick = toggle;
+  photo.onclick = toggle;
+  get('exit').onclick = () => viewer.close();
+  viewer.addEventListener('click', e => { if (e.target === paper) viewer.close(); });
+  viewer.addEventListener('close', () => { if (trigger) trigger.focus({preventScroll:true}); });
+  viewer.addEventListener('keydown', e => {
+    if (e.target === paper && paper.classList.contains('large')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      show(current + (e.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+})();
+</script>
+<script>if(location.hash==='#scenario'){document.getElementById('scenario').open=true;document.getElementById('scenario').scrollIntoView({block:'center'})}</script>
+</body></html>

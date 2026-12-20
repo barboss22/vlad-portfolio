@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Влад. Интерактивный стол с расчётом, три коротких ролика и проверка заявки WordPress при обрыве связи.">
+<meta name="description" content="Портфолио Влада. Настройте стол в 3D, соберите бирку, поиграйте с анимацией лисёнка и проверьте работу сайтов в браузере.">
 <meta name="theme-color" content="#f8f7f2">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23132f27' rx='10'/%3E%3Cpath d='M6 9h9l7 16 7-16h7L25 34h-8Z' fill='%23c9ee89'/%3E%3C/svg%3E">
 <title>Влад — сайты, 3D и монтаж</title>
-<link rel="stylesheet" href="main.css?film=3">
-<script defer src="viewer.js"></script>
+<link rel="stylesheet" href="main.css?v=6">
+<script defer src="viewer.js?v=6"></script>
 </head>
 <body>
 <a class="skip" href="#portfolio">К работам</a>
@@ -21,20 +21,39 @@
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
 </svg>
 <header id="start" class="wrap"><a class="word" href="#start" aria-label="Влад, начало"><svg><use href="#mark"/></svg>влад</a>
-<nav aria-label="Работы"><a href="#desk">3D</a><a href="#film">Видео</a><a href="#web">Сайты</a><a href="#test">Тесты</a><a href="#more">Ещё 5 работ</a></nav>
+<nav aria-label="Работы">
+<a href="#desk">3D</a><a href="#film">Видео</a>
+<a href="winter/" class="fox-tab" aria-label="Лисёнок, интерактивная анимация"><svg viewBox="0 0 34 31" aria-hidden="true"><path fill="#dc6226" stroke="none" d="M2 1 12 7Q17 5 22 7L32 1 30 17 33 19 18 29H16L1 19 4 17Z"/><path fill="#fcf1d8" stroke="none" d="M2 18Q11 15 17 25Q23 15 32 18L17 29Z"/><path stroke="#203c30" d="M9 14l3 2m13-2-3 2M15 26h4l-2 2Z" stroke-linecap="round"/></svg>Лисёнок</a>
+<a href="#web">Сайты</a><a href="#test">Тесты</a><a href="#more">Ещё работы</a><a href="#breakfast">Слайды</a>
+</nav>
 <a class="discuss" href="#brief">Обсудить задачу <svg><use href="#go"/></svg></a></header>
 <main id="portfolio">
 <section class="hero wrap" id="desk" aria-labelledby="mainTitle">
-<div class="intro"><p class="label"><i></i>Избранные работы</p>
+<div class="intro"><p class="label"><i></i>Влад &nbsp; / &nbsp; Портфолио</p>
 <h1 id="mainTitle">Сайты, 3D<br>и монтаж<span>.</span></h1>
-<p class="lede">На примере одного стола покажу, как покупатель выбирает материал, узнаёт цену и получает расчёт.</p>
-<div class="cta"><a class="primary" href="desk/index.html">Собрать стол в 3D <svg><use href="#go"/></svg></a>
+<p class="lede">Поверните стол и потяните зелёную метку высоты. Выберите дерево и посмотрите, как меняется цена.</p>
+<div class="cta"><a class="primary" data-config href="desk/index.html">Настроить стол <svg><use href="#go"/></svg></a>
 <a class="link movie" data-size="wide" data-name="Стол «Контур» в браузере" href="media/configure.mp4"><svg><use href="#play"/></svg>Смотреть 18 с</a></div>
 </div>
-<figure class="model"><div class="render"><img src="media/parts.jpg" alt="Разобранный стол из ореха. Под столешницей видны рама, винты, лоток и ножки." width="1140" height="910" fetchpriority="high"><img src="media/whole.jpg" alt="Стол «Контур» в сборе" width="1140" height="910" hidden></div>
-<figcaption><div><b>Контур</b><span>Орех · 150 × 80 см</span></div><div class="switch" aria-label="Вид стола" role="group"><button type="button" aria-pressed="false" data-view="1">В сборе</button><button type="button" data-view="0" aria-pressed="true">По деталям</button></div></figcaption></figure>
+<figure class="model"><div class="render">
+<iframe id="preview3d" title="Стол «Контур». Вращение, размеры, ракурсы и разборка" src="desk/index.html#showroom"></iframe>
+</div>
+<figcaption>
+<div class="desk-title"><b>Контур</b><span id="spec">Орех · 150 × 80 × 75 см</span></div>
+<div class="woods" role="group" aria-label="Дерево">
+<button data-wood="walnut" aria-label="Орех" title="Орех" aria-pressed="true"></button>
+<button data-wood="oak" aria-label="Дуб" title="Дуб" aria-pressed="false"></button>
+<button data-wood="ash" aria-label="Ясень" title="Ясень" aria-pressed="false"></button></div>
+<output id="quickPrice">23 900 ₽</output></figcaption>
+<details id="quick"><summary>Размеры и кабель-канал</summary>
+<div class="dimensions">
+<label>Длина <output>150 см</output><input data-size="width" type="range" min="100" max="200" step="5" value="150"></label>
+<label>Ширина <output>80 см</output><input data-size="depth" type="range" min="60" max="90" step="5" value="80"></label>
+<label>Высота <output>75 см</output><input data-size="height" type="range" min="65" max="85" step="1" value="75"></label>
+</div><div class="quickFoot"><label><input id="tray" type="checkbox" checked> Кабель-канал</label><a data-config href="desk/index.html">Вся модель ↗</a></div></details>
+</figure>
 </section>
-<div class="deskbar wrap"><span>В браузере <strong>22 400 ₽</strong> за базовую модель. Кабель-канал добавляет <strong>1 500 ₽</strong>.</span><div><a href="media/desk.pdf">Расчёт в PDF <svg><use href="#go"/></svg></a><a href="cases/desk.zip" download>Архив 195 КБ <svg><use href="#down"/></svg></a></div></div>
+<div class="deskbar wrap"><span>Орех, 150 × 80 см &nbsp;·&nbsp; <strong>22 400 ₽</strong> без лотка, <strong>23 900 ₽</strong> с ним. Высота входит в цену рамы.</span><div><a id="quickPdf" href="media/desk.pdf">Расчёт в PDF <svg><use href="#down"/></svg></a><a href="cases/desk.zip" download>Архив 197 КБ <svg><use href="#down"/></svg></a></div></div>
 <section class="videos" id="film"><div class="wrap">
 <article class="spotlight" id="workshop">
 <a class="movie picture reel-poster" href="media/workshop.mp4" data-name="В четыре руки" aria-label="Смотреть ролик «В четыре руки», 19 секунд"><img src="media/workshop.jpg" alt="Две участницы занятия улыбаются друг другу за гончарными кругами" width="540" height="960" loading="lazy"><b><svg><use href="#play"/></svg>00:19</b></a>
@@ -46,6 +65,12 @@
 <p class="reel-note">Демо для гончарной мастерской. Сценарий, монтаж, анимированные субтитры и музыка созданы для ролика. Съёмка из библиотеки Mixkit, голос синтезирован.</p>
 <a download class="save-reel" href="media/workshop.mp4">Скачать MP4 <svg><use href="#down"/></svg></a>
 </div></article>
+<article class="winter-story" id="animation"><div class="fox-screen"><iframe src="winter/index.html#sample" loading="lazy" title="Лисёнок ловит звезду. Интерактивный просмотр" allowfullscreen></iframe></div>
+<div><p class="label"><i></i>2D-анимация · 12 секунд</p>
+<h3>Звезда для ёлки</h3>
+<p>Лисёнок поймал звезду. Теперь нужно попасть на макушку ёлки. Остановите сцену в момент броска или нарядите героя в другой шарф.</p>
+<div class="cta"><a class="link" href="winter/">Открыть анимацию <svg><use href="#go"/></svg></a>
+<a class="movie link" href="winter/winter-star.mp4" data-size="wide" data-name="Звезда для ёлки"><svg><use href="#play"/></svg>Ролик в MP4</a></div></div></article>
 <h3 class="other-films">Ещё два ролика</h3>
 <div class="reels">
 <article><a class="picture movie" data-name="За что ещё 1 500 ₽?" href="media/option.mp4"><img src="media/option.jpg" alt="Деталь стола крупным планом" width="540" height="960" loading="lazy"><b><svg><use href="#play"/></svg>00:16</b></a>
@@ -59,45 +84,66 @@
 </div></div></section>
 <section class="wrap case" id="web">
 <div><p class="label"><i></i>Сайт мастерской</p><h2>От кухни<br>до замера.</h2>
-<p>Выбранная модель переходит из галереи в заявку. Если пропадёт связь, покупателю не придётся вводить данные заново.</p>
-<div class="links"><a href="media/kitchens-mobile.jpg">На телефоне <svg><use href="#go"/></svg></a><a href="media/retry.jpg">После сбоя <svg><use href="#go"/></svg></a></div></div>
-<a class="screen" href="media/kitchens.jpg" aria-label="Посмотреть главную страницу крупно"><img src="media/kitchens.jpg" loading="lazy" alt="Кухни на заказ. Витрина и выбор модели."></a>
+<p>Полистайте проекты. У прямой кухни нужна длина одной стены, у угловой — двух. Выбранная модель перейдёт в расчёт.</p>
+<div class="links"><a data-expand="kitchen" href="demos/kitchen.html">Ввести размеры <svg><use href="#go"/></svg></a></div></div>
+<iframe class="live-site" id="small-kitchen" src="demos/kitchen.html#sample" title="Галерея кухонь. Выберите проект стрелками" loading="lazy"></iframe>
 </section>
 <section class="wrap case flipped" id="test">
 <div><p class="label"><i></i>WordPress · 5 проверок</p><h2>Заявка<br>без дубля.</h2>
-<p>Сервер уже записал заявку, но ответ потерялся. Форма запрашивает статус повторно. В тесте покупатель получил номер, а в базе осталась одна запись.</p>
-<div class="links"><a href="media/qa.pdf">Отчёт на 3 страницах <svg><use href="#go"/></svg></a><a href="media/recovery.jpg">До и после <svg><use href="#go"/></svg></a></div></div>
-<a class="screen" href="media/quotation.jpg" aria-label="Посмотреть интерфейс заявки на смету"><img src="media/quotation.jpg" loading="lazy" alt="Форма расчёта сметы для дома у леса"></a></section>
+<p>Попробуйте потерять ответ после записи. Сверьте статус и проверьте, сколько заявок и целей останется в итоге.</p>
+<div class="links"><a href="demos/house.html">Проверить форму <svg><use href="#go"/></svg></a><a href="media/qa.pdf">Отчёт PDF <svg><use href="#go"/></svg></a></div></div>
+<iframe class="live-site" src="demos/house.html#sample" title="Проверка формы дома при потере ответа" loading="lazy"></iframe>
+</section>
 <section class="collection wrap" id="more" aria-labelledby="galleryTitle">
 <p class="label"><i></i>Другие работы</p>
 <h2 id="galleryTitle">От модели до тиража.</h2>
-<p class="galleryLead">Предметная графика, инструменты для расчёта, интерфейсы и документы. Изображения открываются в полном размере.</p>
+<p class="galleryLead">Пробуйте инструменты прямо здесь. Под каждым примером есть ссылка на полную версию.</p>
 <div class="chooser" aria-label="Направление" role="group" hidden>
-<button type="button" aria-pressed="true" data-group="all">Все 5</button>
+<button type="button" aria-pressed="true" data-group="all">Все 6</button>
 <button type="button" aria-pressed="false" data-group="production">3D и печать</button>
 <button type="button" aria-pressed="false" data-group="tools">Интерфейсы</button>
 <button type="button" aria-pressed="false" data-group="docs">Документы</button></div>
 <div class="pieces">
-<article data-cases="production"><a href="media/tag.png" class="visual"><img src="media/tag.png" loading="lazy" alt="Рендер синей бирки с рельефным именем МИРА и цветком"></a>
-<p class="num">01 / Модель для 3D-печати</p><h3>Бирка «Мира»</h3><p>Буквы и цветок начинаются на одной высоте. Для двух цветов достаточно одной смены пластика. Рендер сделан в Blender из модели STL. Физическую печать не проводил.</p><div class="links"><a href="media/tag-variants.png">Три цвета <svg><use href="#go"/></svg></a></div></article>
-<article data-cases="production tools"><a href="media/print.png" class="visual"><img src="media/print.png" loading="lazy" alt="Страница расчёта себестоимости 3D-печати"></a>
-<p class="num">02 / Калькулятор</p><h3>Печатный стол</h3><p>На входе время печати и вес пластика из слайсера. На выходе стоимость партии и одной детали с учётом работы станка, ручной обработки и брака.</p><div class="links"><a href="media/print.png">Посмотреть расчёт <svg><use href="#go"/></svg></a></div></article>
-<article data-cases="tools"><a href="media/filter.png" class="visual"><img src="media/filter.png" alt="Поиск по вымышленному каталогу с фильтрами и ценами" loading="lazy"></a>
-<p class="num">03 / Мобильный интерфейс</p><h3>Поиск в каталоге</h3><p>Пользователь выбирает регион, бюджет и сочетание цифр. Мобильный экран сохраняет выбранные условия при переходе к результатам. Все позиции вымышлены.</p><div class="links"><a href="media/filter-mobile.png">На телефоне <svg><use href="#go"/></svg></a></div></article>
-<article data-cases="tools docs"><a href="media/statement.pdf" class="visual portrait"><img src="media/statement.png" alt="Пять причин перепроверить учебный счёт поставщика" loading="lazy"></a>
-<p class="num">04 / Обработка данных</p><h3>За тонну или килограмм?</h3><p>На тестовом счёте из CSV программа выделила пять расхождений. Одно из них — тысячекратная разница в цене. Оператор решает, нужно ли уточнение.</p><div class="links"><a href="media/statement.pdf">Пример отчёта в PDF <svg><use href="#go"/></svg></a></div></article>
-<article data-cases="docs"><a href="media/layout.pdf" class="visual portrait"><img src="media/layout.png" alt="Урок по композиции с двумя иллюстрациями маяка" loading="lazy"></a>
-<p class="num">05 / Вёрстка и иллюстрация</p><h3>Равновесие в кадре</h3><p>Для урока по композиции нарисовал один пейзаж с двух ракурсов. Два изображения стоят рядом, чтобы читатель мог сравнить положение маяка, не перелистывая страницу.</p><div class="links"><a href="media/layout.pdf">Страница урока в PDF <svg><use href="#go"/></svg></a></div></article>
+<article id="tag" data-cases="production">
+<iframe class="visual" id="small-tag" src="demos/tag.html#sample" loading="lazy" title="Именная бирка в 3D, поворот и увеличение"></iframe>
+<p class="num">01 / 3D-модель</p><h3>Бирка «Мира»</h3><p>Поверните бирку и посмотрите на буквы сбоку. В конструкторе можно задать имя, размер отверстия и высоту рельефа.</p>
+<div class="links"><a data-expand="tag" href="demos/tag.html">Изменить имя и скачать STL <svg><use href="#go"/></svg></a></div></article>
+<article id="print" data-cases="production tools">
+<iframe class="visual" id="small-print" src="demos/print.html#sample" loading="lazy" title="Сравнение себестоимости 3D-печати"></iframe>
+<p class="num">02 / Расчёт тиража</p><h3>Печатный стол</h3><p>Сравните затраты на одну и десять бирок. В полном расчёте можно изменить массу пластика, длительность печати и стоимость работы.</p>
+<div class="links"><a data-expand="print" href="demos/print.html">Посчитать свой тираж <svg><use href="#go"/></svg></a></div></article>
+<article id="catalog" data-cases="tools">
+<iframe class="visual" id="small-catalog" src="demos/catalog.html#sample" loading="lazy" title="Фильтры вымышленного каталога номеров"></iframe>
+<p class="num">03 / Мобильный интерфейс</p><h3>Поиск в каталоге</h3><p>Выберите сочетание цифр. В каталоге можно задать регион и бюджет, а понравившиеся номера сохранить в избранное. Все 24 позиции вымышлены.</p>
+<div class="links"><a data-expand="catalog" href="demos/catalog.html">Открыть каталог <svg><use href="#go"/></svg></a></div></article>
+<article id="statement" data-cases="tools docs">
+<iframe class="visual" id="small-statement" src="demos/statement.html#sample" loading="lazy" title="Килограммы или тонны в учебном счёте"></iframe>
+<p class="num">04 / Работа с данными</p><h3>За тонну или килограмм?</h3><p>Поменяйте единицу измерения и проверьте, сколько расхождений останется. В полной версии можно поправить все строки учебного счёта.</p>
+<div class="links"><a data-expand="statement" href="demos/statement.html">Проверить счёт <svg><use href="#go"/></svg></a><a href="media/statement.pdf">Отчёт PDF <svg><use href="#go"/></svg></a></div></article>
+<article id="layout" data-cases="docs">
+<iframe class="visual" id="small-layout" src="demos/layout.html#sample" loading="lazy" title="Передвигайте маяк по иллюстрации"></iframe>
+<p class="num">05 / Иллюстрация и вёрстка</p><h3>Равновесие в кадре</h3><p>Сдвиньте маяк к краю кадра. В уроке можно спрятать солнце, изменить линию горизонта и сохранить свою иллюстрацию.</p>
+<div class="links"><a data-expand="layout" href="demos/layout.html">Открыть урок <svg><use href="#go"/></svg></a><a href="media/layout.pdf">Страница PDF <svg><use href="#go"/></svg></a></div></article>
+<article id="breakfast" data-cases="docs">
+<div class="visual deck"><a href="breakfast/" aria-label="Открыть презентацию"><img id="slide" loading="lazy" src="breakfast/1.jpg" width="1600" height="900" alt="Завтрак в «Слое»"></a>
+<div class="deck-tools"><button id="slidePrev" aria-label="Предыдущий слайд">←</button><output id="slideNo" aria-live="polite">01 / 04</output><button id="slideNext" aria-label="Следующий слайд">→</button></div></div>
+<p class="num">06 / Презентация</p><h3>Завтрак в «Слое»</h3><p>Пекарня хочет продавать кофе и круассан со скидкой. Перелистните слайды и проверьте, сколько наборов придётся продать при другой цене.</p>
+<div class="links"><a data-expand="breakfast" href="breakfast/#scenario">Изменить скидку <svg><use href="#go"/></svg></a><a href="breakfast/sloy.pptx" download>PPTX <svg><use href="#down"/></svg></a></div></article>
 </div></section>
-<section id="brief"><div class="wrap end"><div><p class="label"><i></i>Обсудить задачу</p><h2>Что должен понять<br>ваш покупатель?</h2></div>
-<div><p>Ответьте в диалоге, где вы получили портфолио. Для оценки достаточно примера продукта, желаемого результата и даты. Для монтажа добавьте длительность исходников.</p>
-<button type="button" id="copy">Скопировать вопросы <svg><use href="#go"/></svg></button><span role="status" id="notice"></span>
-<textarea readonly hidden aria-label="Вопросы для оценки">Что показываем и кому?
-Какое действие ждём от посетителя или зрителя?
-Какие материалы уже есть?
-Когда нужен результат?</textarea></div></div></section>
+<section id="brief"><div class="wrap end"><div><p class="label"><i></i>Обсудить задачу</p><h2>Что показать<br>покупателю?</h2><p>Соберите короткое сообщение и вставьте его в наш диалог. Текст остаётся в этой вкладке.</p></div>
+<div class="briefForm"><label for="projectKind">Что нужно сделать?</label>
+<select id="projectKind"><option>Сайт или конфигуратор</option><option>Монтаж ролика</option><option>Анимация</option><option>Модель для 3D-печати</option><option>Калькулятор или каталог</option><option>Проверка формы</option><option>Презентация или вёрстка</option></select>
+<label for="briefText" id="prompt">Какой продукт показываем и что должен выбрать посетитель?</label><textarea id="briefText" maxlength="1600" rows="3" placeholder="Например, покупатель выбирает размеры полки и сразу видит цену."></textarea>
+<label for="due">Когда нужен результат?</label>
+<input id="due" maxlength="90" placeholder="Дата или ориентир">
+<button type="button" id="copy">Скопировать сообщение <svg><use href="#go"/></svg></button><span role="status" id="notice"></span>
+<textarea readonly hidden id="textCopy" aria-label="Готовое сообщение"></textarea></div></div></section>
 </main>
 <footer class="wrap"><div>Все примеры учебные. Тарифы и данные вымышлены. При подготовке макетов, сценариев и кода использовался ИИ. <a href="media/NOTICE.txt">Лицензии</a></div><a href="#start">Наверх ↑</a></footer>
-<dialog id="player" aria-labelledby="filmTitle"><div class="playerTop"><h2 id="filmTitle">Видео</h2><button aria-label="Закрыть видео" id="stop" type="button"><svg><use href="#close"/></svg></button></div><video controls playsinline preload="none"></video><p class="err" role="status" hidden>Браузер не открыл видео. <a download>Скачать MP4</a></p></dialog>
+<dialog id="player" aria-labelledby="filmTitle"><div class="playerTop"><h2 id="filmTitle">Видео</h2><button aria-label="Закрыть видео" id="stop" type="button"><svg><use href="#close"/></svg></button></div><video controls playsinline preload="none"></video><div class="filmSettings">
+<button id="backShot" aria-label="Назад на один кадр">−1</button><span id="filmAt">0,00 с</span><button id="nextShot" aria-label="Вперёд на один кадр">+1</button>
+<select id="speed" aria-label="Скорость фильма"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+<button id="loopFilm" aria-pressed="false">Повтор</button>
+</div><p class="err" role="status" hidden>Браузер не открыл видео. <a download>Скачать MP4</a></p></dialog>
 </body>
 </html>
